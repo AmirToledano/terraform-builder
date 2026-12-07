@@ -1,0 +1,9 @@
+# Terraform working files and state (state is in S3, and holds secrets)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+!*.tfvars.example
+# Never commit keys
+*.pem

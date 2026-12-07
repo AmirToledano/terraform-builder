@@ -1,0 +1,22 @@
+#!/bin/bash
+# Runs as root on the server's first boot (cloud-init).
+set -euxo pipefail
+
+# 1. Docker + Docker Compose
+apt-get update -y
+apt-get install -y docker.io docker-compose-v2 curl
+systemctl enable --now docker
+usermod -aG docker ubuntu
+
+# 2. The app, with Docker Compose
+mkdir -p /opt/app
+cat > /opt/app/docker-compose.yml <<COMPOSE
+services:
+  docker-pj:
+    image: ${app_image}
+    ports:
+      - "${app_port}:8080"
+    restart: unless-stopped
+COMPOSE
+
+docker compose -f /opt/app/docker-compose.yml up -d
