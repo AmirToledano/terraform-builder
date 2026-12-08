@@ -26,6 +26,12 @@ terraform {
     key     = "terraform-builder/terraform.tfstate"
     region  = "us-east-1"
     encrypt = true
+
+    # State locking: while one apply/plan runs, Terraform writes a small
+    # .tflock file next to the state in the same bucket. A second run sees
+    # the lock and stops instead of overwriting the state. (Before Terraform
+    # 1.10 this needed a separate DynamoDB table; now the bucket does it.)
+    use_lockfile = true
   }
 }
 
