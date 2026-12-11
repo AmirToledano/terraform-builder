@@ -13,6 +13,6 @@ resource "local_file" "builder_key" {
 
 # 3. The public half is uploaded to AWS and put on the server
 resource "aws_key_pair" "builder" {
-  key_name   = "builder-key"
+  key_name   = "${var.name}-key"
   public_key = tls_private_key.builder.public_key_openssh
 }

@@ -39,3 +39,9 @@ variable "key_path" {
   type        = string
   default     = "~/.ssh/builder_key.pem"
 }
+
+variable "name" {
+  description = "Name of the server and its resources (change it to run a second copy)"
+  type        = string
+  default     = "builder"
+}

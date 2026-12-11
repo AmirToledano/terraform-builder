@@ -19,7 +19,7 @@ resource "aws_instance" "builder" {
   }
 
   tags = {
-    Name = "builder"
+    Name = var.name
   }
 
   # Terraform connects over SSH and checks that everything really works.
