@@ -16,8 +16,8 @@ project's app on it, and **checks that it works before `terraform apply` finishe
 |---|---|
 | EC2 `builder` | Ubuntu 24.04 (latest AMI from AWS SSM), `t3.micro`, default VPC, public subnet in `us-east-1a`, public IP, IMDSv2 only |
 | SSH key | `tls_private_key` (RSA 4096) -> private key saved locally with `0600` (`local_file`) -> public key uploaded as `aws_key_pair` `builder-key` |
-| Security Group | Inbound **22** (SSH) and **8080** (app) **only from my public IP** (detected automatically); all outbound allowed |
-| Docker + app | `user_data` installs Docker + Compose and starts `amirtoledano/docker-pj:latest` with Docker Compose on port 8080 |
+| Security Group | Inbound **22** (SSH) and **5001** (app) **only from my public IP** (detected automatically); all outbound allowed |
+| Docker + app | `user_data` installs Docker + Compose and starts `amirtoledano/docker-pj:latest` with Docker Compose on port 5001 |
 | Check | `remote-exec` waits for cloud-init, runs `docker --version`, `docker compose version` and `curl /health`. If any check fails, `apply` fails |
 | State | Remote state in S3 bucket `jb-terraform-amir-toledano` (encrypted) |
 

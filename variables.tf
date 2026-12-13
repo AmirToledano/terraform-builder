@@ -25,7 +25,7 @@ variable "app_image" {
 variable "app_port" {
   description = "Port of the app, opened in the Security Group"
   type        = number
-  default     = 8080
+  default     = 5001
 }
 
 variable "allowed_cidr" {
